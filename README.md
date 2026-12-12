@@ -39,7 +39,7 @@ I enjoy working across AI application development, backend systems, and software
 
 | Domain | Technologies and Skills |
 | --- | --- |
-| Programming | Python, JavaScript, C |
+| Programming | Python, C++ |
 | AI & Intelligent Systems | Agentic AI concepts, Conversational AI, AI Application Development |
 | Generative AI | Gemini API, LLM-powered applications |
 | Agent Workflows | LangGraph-based workflows, planning and tool orchestration concepts |
