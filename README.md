@@ -1,6 +1,6 @@
 # MOHAN T
 
-### AI Engineer Aspirant · Agentic AI Developer · Machine Learning Enthusiast
+### AI Engineer Aspirant · Agentic AI Developer · Generative AI 
 
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=1000&color=4F8BFF&center=true&vCenter=true&width=650&lines=Building+Intelligent+AI+Applications;Exploring+Agentic+AI+%26+Machine+Learning;Turning+Ideas+Into+Real-World+Solutions" alt="Typing introduction" />
