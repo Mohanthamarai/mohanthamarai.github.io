@@ -1,103 +1,615 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOHAN T — AI Engineer Aspirant &amp; Agentic AI Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: #111a2e;
+      --bg-card-alt: #16223b;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #4f8bff;
+      --accent-teal: #00a98f;
+      --accent-soft: rgba(79, 139, 255, 0.12);
+    }
 
-<style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #0f172a;
-    color: white;
-}
+    * { box-sizing: border-box; }
 
-header {
-    text-align: center;
-    padding: 50px;
-    background: linear-gradient(135deg, #1e3a8a, #9333ea);
-}
+    html { scroll-behavior: smooth; }
 
-header h1 {
-    font-size: 40px;
-}
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(79, 139, 255, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(0, 169, 143, 0.12), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
 
-section {
-    padding: 40px;
-}
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-.card {
-    background: #1e293b;
-    padding: 20px;
-    margin: 10px 0;
-    border-radius: 10px;
-}
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-h2 {
-    color: #38bdf8;
-}
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
 
-ul {
-    list-style: none;
-    padding: 0;
-}
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 16px;
+    }
 
-li {
-    margin: 8px 0;
-}
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #fff;
+      letter-spacing: 0.04em;
+    }
 
-button {
-    padding: 10px 20px;
-    border: none;
-    background: #38bdf8;
-    color: black;
-    border-radius: 5px;
-    cursor: pointer;
-}
-</style>
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.9rem;
+    }
 
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+
+    header.hero {
+      padding: 64px 0 44px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(79, 139, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    header.hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2.2rem, 5vw, 3.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .subtitle {
+      margin: 0 auto 14px;
+      max-width: 720px;
+      font-size: 1.08rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .typing-wrap {
+      margin: 18px auto 22px;
+      max-width: 650px;
+    }
+
+    .typing-wrap img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      border-color: transparent;
+    }
+
+    .btn-teal {
+      background: rgba(0, 169, 143, 0.14);
+      border-color: rgba(0, 169, 143, 0.4);
+      color: #5eead4;
+    }
+
+    section {
+      padding: 28px 0;
+    }
+
+    .section-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+    }
+
+    .objective {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-left: 3px solid var(--accent-teal);
+      background: rgba(0, 169, 143, 0.08);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .skill-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.85rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: #93c5fd;
+    }
+
+    .skill-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent-teal);
+      font-weight: 600;
+    }
+
+    .project-card h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .project-sub {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .project-card ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .project-card li { margin: 4px 0; }
+
+    .note {
+      font-size: 0.84rem;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .clean-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .clean-list li { margin: 5px 0; }
+
+    .stats-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .stats-grid img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .contact-item {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 24px 48px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 28px;
+    }
+
+    @media print {
+      nav, .no-print, .typing-wrap, #github-stats { display: none !important; }
+      body { background: #fff; color: #111827; }
+      .card, .skill-card, .project-card, .contact-item {
+        background: #fff;
+        border: 1px solid #d1d5db;
+        color: #111827;
+        break-inside: avoid;
+      }
+      header.hero h1, .project-card h3 { color: #111827; }
+      .subtitle, .project-card ul, .clean-list, footer { color: #374151; }
+      .section-title, .skill-card h3, .project-sub { color: #1d4ed8; }
+      .tag { background: #f3f4f6; color: #1f2937; border-color: #d1d5db; }
+    }
+  </style>
 </head>
 <body>
 
-<header>
-    <h1>MOHAN T</h1>
-    <p>Aspiring AI Engineer</p>
-    <button onclick="alert('Resume Download Coming Soon!')">Download Resume</button>
-</header>
-
-<section>
-    <h2>About Me</h2>
-    <div class="card">
-        <p>I am an engineering student passionate about Artificial Intelligence and software development.</p>
+  <nav>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">MOHAN T</a>
+      <div class="nav-links">
+        <a href="#profile">Profile</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
     </div>
-</section>
+  </nav>
 
-<section>
-    <h2>Skills</h2>
-    <div class="card">
-        <ul>
-            <li>Python</li>
-            <li>Machine Learning</li>
-            <li>HTML, CSS, JavaScript</li>
-        </ul>
-    </div>
-</section>
+  <header id="top" class="hero">
+    <div class="container">
+      <span class="eyebrow">B.Tech AI &amp; Data Science · Coimbatore, India</span>
+      <h1>MOHAN T</h1>
+      <p class="subtitle">AI Engineer Aspirant · Agentic AI Developer · Machine Learning Enthusiast</p>
 
-<section>
-    <h2>Projects</h2>
-    <div class="card">
-        <p><b>Smart Session Summarizer</b> - ML project for summarizing lectures.</p>
-    </div>
-</section>
+      <div class="typing-wrap">
+        <img
+          src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=1000&color=4F8BFF&center=true&vCenter=true&width=650&lines=Building+Intelligent+AI+Applications;Exploring+Agentic+AI+%26+Machine+Learning;Turning+Ideas+Into+Real-World+Solutions"
+          alt="Typing introduction"
+        />
+      </div>
 
-<section>
-    <h2>Contact</h2>
-    <div class="card">
-        <p>Email: your@email.com</p>
-        <p>LinkedIn: your-link</p>
+      <div class="cta-row no-print">
+        <a class="btn btn-primary" href="https://github.com/Mohanthamarai" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/mohan-t-157739327/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="mailto:mohanofficial4807@gmail.com">Email</a>
+        <button class="btn btn-teal" onclick="window.print()">Save / Print Resume</button>
+      </div>
     </div>
-</section>
+  </header>
+
+  <main class="container">
+    <section id="profile">
+      <h2 class="section-title">01 · Profile</h2>
+      <div class="card">
+        <p>
+          Artificial Intelligence and Data Science undergraduate at
+          <strong>Anna University Regional Campus, Coimbatore</strong>, interested in engineering intelligent applications that solve practical problems.
+        </p>
+        <p>
+          Focused on exploring <strong>Agentic AI, Machine Learning, Generative AI, Conversational AI, and Intelligent Automation</strong> through hands-on projects.
+        </p>
+        <p>
+          I enjoy working across AI application development, backend systems, and software engineering — from designing intelligent workflows to building usable applications.
+        </p>
+        <div class="objective">
+          <strong>Career Objective:</strong> Seeking AI Engineer / Machine Learning Engineer internship opportunities to contribute to real-world AI products, strengthen engineering capabilities, and grow through practical development experience.
+        </div>
+      </div>
+    </section>
+
+    <section id="expertise">
+      <h2 class="section-title">02 · Technical Expertise</h2>
+      <div class="skills-grid">
+        <div class="skill-card"><h3>Programming</h3><p>Python, JavaScript, C</p></div>
+        <div class="skill-card"><h3>AI &amp; Intelligent Systems</h3><p>Agentic AI concepts, Conversational AI, AI Application Development</p></div>
+        <div class="skill-card"><h3>Generative AI</h3><p>Gemini API, LLM-powered applications</p></div>
+        <div class="skill-card"><h3>Agent Workflows</h3><p>LangGraph-based workflows, planning and tool orchestration concepts</p></div>
+        <div class="skill-card"><h3>Backend Development</h3><p>FastAPI</p></div>
+        <div class="skill-card"><h3>Desktop Applications</h3><p>Electron</p></div>
+        <div class="skill-card"><h3>Vector &amp; Relational DB</h3><p>ChromaDB, SQLite</p></div>
+        <div class="skill-card"><h3>Security &amp; Tools</h3><p>AES-256-GCM, PBKDF2, Git, GitHub, Microsoft Excel</p></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">03 · Featured Projects</h2>
+      <div class="projects-grid">
+
+        <article class="project-card">
+          <span class="project-num">PROJECT 01</span>
+          <h3>LOOSY</h3>
+          <p class="project-sub">Personal AI Assistant</p>
+          <p>A personal AI assistant project designed to bring voice interaction, conversational intelligence, and task automation into a unified experience.</p>
+          <ul>
+            <li>Voice-based and text-based conversational interaction.</li>
+            <li>Agent-oriented planning, reasoning, and task execution.</li>
+            <li>Browser and desktop automation workflows.</li>
+            <li>Action verification and security-aware execution.</li>
+            <li>Backend orchestration for AI-powered tasks.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Gemini API</span>
+            <span class="tag">LangGraph</span>
+            <span class="tag">ChromaDB</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <span class="project-num">PROJECT 02</span>
+          <h3>LOCLO AI</h3>
+          <p class="project-sub">Classroom Session Summarizer</p>
+          <p>An AI-powered learning application focused on converting classroom sessions into structured summaries that students can review more easily.</p>
+          <div class="tags">
+            <span class="tag">AI Summarization</span>
+            <span class="tag">EdTech</span>
+            <span class="tag">Learning Assistance</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <span class="project-num">PROJECT 03</span>
+          <h3>VEXUS AI</h3>
+          <p class="project-sub">AI Tutor</p>
+          <p>An AI tutoring project focused on providing students with intelligent academic assistance and learning support.</p>
+          <div class="tags">
+            <span class="tag">AI in Education</span>
+            <span class="tag">Conversational AI</span>
+            <span class="tag">Personalized Learning</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <span class="project-num">PROJECT 04</span>
+          <h3><a href="https://github.com/Mohanthamarai/VisionThamizha" target="_blank" rel="noopener">VISION THAMIZH</a></h3>
+          <p class="project-sub">Tamil Fake News Detector</p>
+          <p>A Tamil-focused misinformation analysis project designed to support Tamil and Tanglish text and voice input.</p>
+          <ul>
+            <li>Tamil and Tanglish-oriented input.</li>
+            <li>Voice and text-based interaction.</li>
+            <li>Heuristic evidence-agreement assessment.</li>
+            <li>Accessible misinformation analysis for Tamil-speaking users.</li>
+          </ul>
+          <div class="note">
+            <strong>Important:</strong> Its Heuristic Evidence Agreement Score is not a calibrated statistical probability.
+          </div>
+          <div class="tags">
+            <span class="tag">NLP</span>
+            <span class="tag">Tamil AI</span>
+            <span class="tag">Misinformation Analysis</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <span class="project-num">PROJECT 05</span>
+          <h3>NIVASHA</h3>
+          <p class="project-sub">Zero Trust Examination System</p>
+          <p>A team project focused on developing a secure, offline-first examination environment.</p>
+          <ul>
+            <li>Electron-based examination kiosk.</li>
+            <li>Local FastAPI security node.</li>
+            <li>Encryption-based data protection.</li>
+            <li>Secure examination workflows and local data handling.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Electron</span>
+            <span class="tag">Python</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">AES-256-GCM</span>
+            <span class="tag">PBKDF2</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2 class="section-title">04 · Experience &amp; Education</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3 style="margin:0 0 4px;color:#fff;">Brainovision Solutions India Pvt. Ltd.</h3>
+          <p style="margin:0;color:#93c5fd;font-weight:600;">Agentic AI Intern · Hyderabad, Telangana</p>
+          <p style="margin:4px 0 8px;color:var(--muted);font-size:0.88rem;">Duration: One-month internship</p>
+          <ul class="clean-list">
+            <li>Participated in an internship focused on Agentic AI.</li>
+            <li>Gained exposure to agent-based AI concepts and development workflows.</li>
+          </ul>
+        </div>
+
+        <div id="education" class="card">
+          <h3 style="margin:0 0 4px;color:#fff;">Bachelor of Technology (B.Tech)</h3>
+          <p style="margin:0;color:#93c5fd;font-weight:600;">Artificial Intelligence and Data Science</p>
+          <p style="margin:6px 0 0;color:var(--muted);">Anna University Regional Campus, Coimbatore</p>
+          <p style="margin:4px 0 0;font-family:'JetBrains Mono',monospace;font-size:0.88rem;color:var(--accent-teal);">2024 – 2028</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <h2 class="section-title">05 · Areas of Interest</h2>
+      <div class="card">
+        <div class="tags">
+          <span class="tag">Agentic AI &amp; Autonomous AI Agents</span>
+          <span class="tag">Machine Learning &amp; Deep Learning</span>
+          <span class="tag">Generative AI &amp; Large Language Models</span>
+          <span class="tag">Retrieval-Augmented Generation (RAG)</span>
+          <span class="tag">Conversational AI Systems</span>
+          <span class="tag">Intelligent Workflow Automation</span>
+          <span class="tag">AI Application Engineering</span>
+          <span class="tag">Secure &amp; Responsible AI Systems</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="github-stats" class="no-print">
+      <h2 class="section-title">06 · GitHub Activity</h2>
+      <div class="card stats-grid">
+        <a href="https://github.com/Mohanthamarai" target="_blank" rel="noopener">
+          <img src="https://github-readme-stats.vercel.app/api?username=Mohanthamarai&show_icons=true&theme=transparent&hide_border=true&rank_icon=github" height="165" alt="GitHub statistics" />
+        </a>
+        <a href="https://github.com/Mohanthamarai" target="_blank" rel="noopener">
+          <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Mohanthamarai&layout=compact&theme=transparent&hide_border=true" height="165" alt="Most used languages" />
+        </a>
+        <img src="https://github-readme-streak-stats.herokuapp.com/?user=Mohanthamarai&theme=transparent&hide_border=true" alt="GitHub contribution streak" />
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">07 · Let's Connect</h2>
+      <div class="card">
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span class="contact-label">Email</span>
+            <a href="mailto:mohanofficial4807@gmail.com">mohanofficial4807@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Phone</span>
+            <a href="tel:+918248674807">+91 8248674807</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Location</span>
+            <span>Coimbatore, Tamil Nadu, India</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Links</span>
+            <a href="https://www.linkedin.com/in/mohan-t-157739327/" target="_blank" rel="noopener">LinkedIn</a> ·
+            <a href="https://github.com/Mohanthamarai" target="_blank" rel="noopener">GitHub</a> ·
+            <a href="https://mohanthamarai.github.io/" target="_blank" rel="noopener">Portfolio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <em>Building intelligent systems. Exploring new possibilities. Engineering the future with AI.</em>
+  </footer>
 
 </body>
 </html>
